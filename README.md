@@ -1,9 +1,5 @@
 # Neo4J: US Road Network – Analytics Report
 
-**GitHub Repository:** [https://github.com/Elthiero/neo4j-project](https://github.com/Elthiero/neo4j-project)
-
----
-
 ## Data Loading
 
 ### Setup
@@ -48,8 +44,6 @@ ON CREATE SET
 
 *![Data Loading Screenshot](screenshots/loading.png)*
 
----
-
 ## Task 1: Total Number of Intersections and Roads
 
 **Explanation:** Counts all `Intersection` nodes and `ROAD` relationships.
@@ -73,8 +67,6 @@ MATCH ()-[r:ROAD]->() RETURN count(r) AS total_roads;
 
 *![Screenshot 1](screenshots/1.png)*
 
----
-
 ## Task 2: Shortest Path Between Two Intersections
 
 **Explanation:** Finds the shortest path between intersection 1 and 2800 using road distances as weights.
@@ -93,7 +85,7 @@ RETURN [node in nodes(path) | node.id] AS path_ids,
 
 ---
 
-## Task 3: Intersections with Degree > Threshold (e.g., degree > 3)
+## Task 3: Intersections with Degree > Threshold (degree > 3)
 
 **Explanation:** Degree = number of roads connected to an intersection. Returns intersections with degree greater than 3.
 
@@ -255,7 +247,7 @@ python task9_degree_distribution.py
 | Task | Description | Key Result |
 |------|-------------|------------|
 | 1 | Total intersections & roads | 87,575 intersections, 121,961 roads |
-| 2 | Shortest path (1 → 2800) | ~425.6 distance units |
+| 2 | Shortest path (1 → 2800) | ~1459 distance |
 | 3 | Degree > 3 | 50,359 intersections |
 | 4 | Centrality analysis | Degree 6 = highest (43 intersections) |
 | 5 | Plotly dashboard | Interactive HTML dashboard |
@@ -263,36 +255,3 @@ python task9_degree_distribution.py
 | 7 | Top 10 hubs | All degree 6 intersections |
 | 8 | Categories | 57.2% Medium, 42.5% Low, 0.34% High |
 | 9 | Enhanced distribution | Sparse network confirmed, avg degree 2.8 |
-
----
-
-## Repository Structure
-
-```text
-neo4j-project/
-├── data/
-│   └── usa.txt
-├── screenshots/
-│   ├── 1.png
-│   ├── 2.png
-│   ├── 3.png
-│   ├── 4.png
-│   ├── 5.png
-│   ├── 6.png
-│   ├── 7.png
-│   ├── 8.png
-│   ├── 9.png
-│   └── loading.png
-├── .gitignore
-├── README.md
-├── __init__.py
-├── parse_usa.py
-├── requirements.txt
-├── task5_dashboard.py
-└── task9_degree_distribution.py
-```
-
----
-
-**Prepared for:** MSDA9215: Big Data Analytics  
-**Date:** April/May 2025
